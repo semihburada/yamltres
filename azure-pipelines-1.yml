@@ -1,0 +1,29 @@
+# Elle çalıştırılır; her commit'te otomatik başlamaz
+trigger: none
+
+pool:
+  name: test2
+
+variables:
+  mesaj: 'Merhaba, Managed DevOps Pool'
+
+steps:
+- checkout: none   # depoyu indirme; yalnızca komut deniyoruz
+
+- script: |
+    echo "$(mesaj)"
+    uname -a
+    echo "Çekirdek sayısı: $(nproc)"
+    free -h
+    df -h /
+  displayName: Makine bilgisi
+
+- script: |
+    python3 --version
+    python3 -c "print(sum(range(1, 101)))"
+  displayName: Python denemesi
+
+- script: |
+    echo "Derleme zamanı: $(date -u)" > sonuc.txt
+    cat sonuc.txt
+  displayName: Dosya oluştur
